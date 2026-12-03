@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 Then the dependency:
 
 ```gradle
-implementation("com.github.popbrain-sdk:PopbrainAdsSdk:1.2.2")
+implementation("com.github.popbrain-sdk:PopbrainAdsSdk:3.0.0")
 ```
 
 Requirements: `minSdk` 21 or higher, and the app must be installed **from Google Play** — an
@@ -49,7 +49,7 @@ receives `utm_source=popbrain&utm_clickId=<clickId>&clickId=<clickId>`.
 |---|---|---|
 | `https://play.google.com/store/apps/details?id=com.your.app&referrer=utm_source%3Dpopbrain` | `utm_source=popbrain&utm_clickId=…&clickId=…` | ✅ Yes (recommended) |
 | `https://play.google.com/store/apps/details?id=com.your.app&referrer=clickId%3D{CLICK_ID}` | `clickId=…&utm_clickId=…` | ✅ Yes |
-| `https://play.google.com/store/apps/details?id=com.your.app&referrer={CLICK_ID}` | the bare `clickId` | ✅ Yes (from 1.2.2) |
+| `https://play.google.com/store/apps/details?id=com.your.app&referrer={CLICK_ID}` | the bare `clickId` | ✅ Yes (from 3.0.0) |
 | `https://play.google.com/store/apps/details?id=com.your.app` | nothing from Popbrain — Play reports `utm_source=google-play&utm_medium=organic` | ❌ **No**, every install looks organic |
 | `market://details?id=…`, a short link or your own redirect page | depends — the `referrer` is usually lost | ❌ Not supported |
 
