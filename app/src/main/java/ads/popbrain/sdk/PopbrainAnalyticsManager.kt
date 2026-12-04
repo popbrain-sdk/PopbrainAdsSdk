@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit
 object PopbrainAnalyticsManager {
 
     private const val MAX_PENDING_EVENTS = 100
-    private const val S2S_PATH = "api/v1/pixel/s2s"
+    private const val S2S_PATH = "api/v3/pixel/s2s"
 
     private const val MAX_EVENT_RETRIES = 2
     private val RETRY_DELAYS_SECONDS = longArrayOf(2, 8)

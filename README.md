@@ -160,10 +160,10 @@ published AAR, so set it to match the release target before pushing:
 
 | Purpose | Method | Path |
 |---|---|---|
-| Install conversion | `GET` | `api/v1/analytics/install/add?clickId={clickId}` |
-| In-app event | `POST` | `api/v1/pixel/s2s` |
+| Install conversion | `GET` | `api/v3/analytics/install/add?clickId={clickId}` |
+| In-app event | `POST` | `api/v3/pixel/s2s` |
 
-`v1`, `v2` and `v3` of both endpoints run the same server code, so the SDK stays on `v1`.
+The SDK uses `v3` (from 3.0.1). Install runs the same server code on `v1`/`v2`/`v3`; the in-app event (`s2s`) on `v2`/`v3` uses the shared conversion logic (dedupe, campaign-scoped events), while `v1` still runs the old code. Inputs and responses are the same on all versions.
 
 Both calls forward the fields the SDK has, trimmed to what the server accepts — a request the
 server would reject with `400` is never sent, because that would lose the install or event
@@ -175,7 +175,7 @@ value percent-encoded. Other click id keys (`click_id`, `utm_clickId`, …) are 
 server's `click_id` → `clickId` rename can never replace the real one:
 
 ```
-api/v1/analytics/install/add?clickId=65a1b2c3d4e5f60718293a4b&utm_source=popbrain&utm_campaign=summer
+api/v3/analytics/install/add?clickId=65a1b2c3d4e5f60718293a4b&utm_source=popbrain&utm_campaign=summer
 ```
 
 The event call sends `clickId`, `eventName`, `advertiserId` when known, and any params the

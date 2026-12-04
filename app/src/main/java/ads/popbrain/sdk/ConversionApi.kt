@@ -2,7 +2,7 @@ package ads.popbrain.sdk
 
 internal object ConversionApi {
 
-    private const val INSTALL_PATH = "api/v1/analytics/install/add"
+    private const val INSTALL_PATH = "api/v3/analytics/install/add"
 
     fun reportInstall(
         params: Map<String, String>,
