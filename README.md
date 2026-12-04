@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 Then the dependency:
 
 ```gradle
-implementation("com.github.popbrain-sdk:PopbrainAdsSdk:3.0.0")
+implementation("com.github.popbrain-sdk:PopbrainAdsSdk:3.0.1")
 ```
 
 Requirements: `minSdk` 21 or higher, and the app must be installed **from Google Play** — an
